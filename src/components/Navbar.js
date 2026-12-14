@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,6 +42,18 @@ export default function Navbar() {
           behavior: "smooth",
         });
       }
+    }
+  };
+
+  const navigateToSection = sectionId => {
+    setIsMenuOpen(false);
+
+    if (pathname === '/') {
+      scrollToSection(sectionId);
+    } else {
+      // Remember the target section, then scroll once the homepage mounts
+      sessionStorage.setItem('kalapkaar-scroll-to', sectionId);
+      router.push('/');
     }
   };
 
@@ -82,28 +95,28 @@ export default function Navbar() {
           <div className="hidden md:block text-2xl">
             <div className="ml-10 flex items-center space-x-8">
               <button
-                onClick={() => scrollToSection("home")}
+                onClick={() => navigateToSection("home")}
                 className="transition-all duration-200 hover:text-white relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-white after:transition-all after:duration-300"
                 style={{ color: "#E6C78C", fontWeight: 500 }}
               >
                 Home
               </button>
               <button
-                onClick={() => scrollToSection("testimonials")}
+                onClick={() => navigateToSection("testimonials")}
                 className="transition-all duration-200 hover:text-white relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-white after:transition-all after:duration-300"
                 style={{ color: "#E6C78C", fontWeight: 500 }}
               >
                 Testimonials
               </button>
               <button
-                onClick={() => scrollToSection("faq")}
+                onClick={() => navigateToSection("faq")}
                 className="transition-all duration-200 hover:text-white relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-white after:transition-all after:duration-300"
                 style={{ color: "#E6C78C", fontWeight: 500 }}
               >
                 FAQ
               </button>
               <button
-                onClick={() => scrollToSection("footer")}
+                onClick={() => navigateToSection("footer")}
                 className="transition-all duration-200 hover:text-white relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-white after:transition-all after:duration-300"
                 style={{ color: "#E6C78C", fontWeight: 500 }}
               >
@@ -197,28 +210,28 @@ export default function Navbar() {
             }}
           >
             <button
-              onClick={() => scrollToSection("home")}
+              onClick={() => navigateToSection("home")}
               className="block px-3 py-2 font-medium rounded-md w-full text-left hover:bg-opacity-20 hover:bg-yellow-900 transition-colors duration-200 hover:text-white"
               style={{ color: "#E6C78C" }}
             >
               Home
             </button>
             <button
-              onClick={() => scrollToSection("testimonials")}
+              onClick={() => navigateToSection("testimonials")}
               className="block px-3 py-2 font-medium rounded-md w-full text-left hover:bg-opacity-20 hover:bg-yellow-900 transition-colors duration-200 hover:text-white"
               style={{ color: "#E6C78C" }}
             >
               Testimonials
             </button>
             <button
-              onClick={() => scrollToSection("faq")}
+              onClick={() => navigateToSection("faq")}
               className="block px-3 py-2 font-medium rounded-md w-full text-left hover:bg-opacity-20 hover:bg-yellow-900 transition-colors duration-200 hover:text-white"
               style={{ color: "#E6C78C" }}
             >
               FAQ
             </button>
             <button
-              onClick={() => scrollToSection("footer")}
+              onClick={() => navigateToSection("footer")}
               className="block px-3 py-2 font-medium rounded-md w-full text-left hover:bg-opacity-20 hover:bg-yellow-900 transition-colors duration-200 hover:text-white"
               style={{ color: "#E6C78C" }}
             >

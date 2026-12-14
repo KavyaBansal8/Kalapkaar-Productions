@@ -18,6 +18,25 @@ export default function Home({ setIsFullScreen }) {
       faq: faqSectionRef,
       footer: footerRef,
     };
+
+    // If the navbar sent us here from another page, scroll to the target section
+    const target = sessionStorage.getItem('kalapkaar-scroll-to');
+    if (target) {
+      sessionStorage.removeItem('kalapkaar-scroll-to');
+      const refs = {
+        home: homeSectionRef,
+        testimonials: testimonialsSectionRef,
+        faq: faqSectionRef,
+        footer: footerRef,
+      };
+      requestAnimationFrame(() => {
+        if (target === 'footer') {
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        } else {
+          refs[target]?.current?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
   }, []);
   
   return (
