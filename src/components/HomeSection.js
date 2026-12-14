@@ -1,6 +1,6 @@
 "use client";
 import React, { useContext, useState, useEffect } from "react";
-import { FullScreenContext } from "../app/layout";
+import { FullScreenContext } from "../context/FullScreenContext";
 import MusicProduction from "../components/MusicProduction";
 import VideoProduction from "../components/VideoProduction";
 import ShortFilms from "../components/ShortFilms";
