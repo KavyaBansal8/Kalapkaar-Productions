@@ -26,7 +26,7 @@ export async function POST(request) {
     if (userExists) {
       console.log("User already exists:", email);
       return Response.json(
-        { error: "User with this email already exists" },
+        { error: "An account with this email already exists. Please sign in instead." },
         { status: 400 }
       );
     }

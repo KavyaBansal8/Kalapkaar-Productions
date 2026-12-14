@@ -65,7 +65,7 @@ export default function SignUpForm() {
       const data = await res.json();
       
       if (!res.ok) {
-        throw new Error(data.message || 'Error creating account');
+        throw new Error(data.error || data.message || 'Error creating account');
       }
       
       // Sign in after registration

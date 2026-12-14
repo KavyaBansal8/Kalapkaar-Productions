@@ -43,7 +43,11 @@ export default function SignInForm() {
       });
       
       if (result.error) {
-        throw new Error(result.error || 'Invalid email or password');
+        throw new Error(
+          result.error === 'CredentialsSignin'
+            ? 'Invalid email or password'
+            : result.error || 'Invalid email or password'
+        );
       }
       
       router.push('/auth/welcome');

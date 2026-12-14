@@ -65,7 +65,7 @@ const ApplicationForm = ({ vacancy, onClose }) => {
       }
     } catch (err) {
       console.error('Error submitting application:', err);
-      setSubmitError('Failed to submit application. Please try again.');
+      setSubmitError(err.response?.data?.message || 'Failed to submit application. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
