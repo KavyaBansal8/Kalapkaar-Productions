@@ -34,6 +34,32 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The easiest way to deploy this Next.js app is with [Vercel](https://vercel.com):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push your code to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new) and import the `Kalapkaar-Productions` repository.
+3. Vercel auto-detects Next.js — no build configuration needed.
+4. Add the environment variables below in **Project Settings → Environment Variables**, then deploy.
+
+### Environment Variables
+
+| Variable | Description |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string (e.g. MongoDB Atlas) |
+| `NEXTAUTH_SECRET` | Random secret for NextAuth (`openssl rand -base64 32`) |
+| `NEXTAUTH_URL` | Production URL — Vercel sets this automatically |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth credentials |
+| `GITHUB_ID` / `GITHUB_SECRET` | GitHub OAuth credentials |
+| `ADMIN_PASSWORD` | Password for the admin login at `/addvacancies` |
+
+After deploying, update the OAuth redirect URIs in Google Cloud Console and your GitHub OAuth app to include `https://<your-domain>/api/auth/callback/google` and `https://<your-domain>/api/auth/callback/github`.
+
+### Self-hosting alternative
+
+This app also runs on any Node.js host (Render, Railway, VPS):
+
+```bash
+npm ci
+npm run build
+npm start
+```
